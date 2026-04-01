@@ -1,0 +1,15 @@
+LOGS: docker logs -f discovery-server
+docker stop discovery-server-container
+docker images
+docker rm discovery-server-container
+docker rmi discovery-server-image:1.0
+docker run -d -p 8080:8080 -e SPRING_PROFILES_ACTIVE=prod --name discovery-server-container discovery-server-image:1.0
+Remove unused stuff		docker system prune -a
+Check space usage		docker system df
+Don’t store data inside containers. Use: volumes and external DB
+Limit logs:		Use log rotation
+docker container ls: This is the modern, explicit version of the same command.
+docker ps -a: Shows all containers, including those that are stopped or exited.
+docker ps -q: Only displays the Container IDs, which is useful for scripting or piping to other commands.
+docker stats: Displays a live stream of resource usage (CPU, memory, etc.) for all running containers
+docker network create ecommerce-network

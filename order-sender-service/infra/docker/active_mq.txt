@@ -1,0 +1,5 @@
+login admin admin
+create queue test.queue
+Test: 
+	localhost:8094/api/orders/test
+	localhost:8094/api/orders/send
